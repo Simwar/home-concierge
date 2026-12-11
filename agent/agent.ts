@@ -16,10 +16,13 @@ import { pool } from './backend/memory-db';
 import { tools } from './tools';
 import { activeInstructionSet, getInstructions } from './instructions';
 
-const gateway = createOpenAI({
-  apiKey: process.env.ASTRO_GATEWAY_API_KEY,
-  baseURL: `${process.env.ASTRO_GATEWAY_URL}/v1`,
-});
+// ANTHROPIC_API_KEY bypasses the AI Gateway through Anthropic's OpenAI-compatible endpoint.
+const direct = process.env.ANTHROPIC_API_KEY;
+const gateway = createOpenAI(
+  direct
+    ? { apiKey: direct, baseURL: 'https://api.anthropic.com/v1' }
+    : { apiKey: process.env.ASTRO_GATEWAY_API_KEY, baseURL: `${process.env.ASTRO_GATEWAY_URL}/v1` },
+);
 
 export const MODEL_ID = process.env.MODEL_DEFAULT ?? 'claude-sonnet-4-6';
 
