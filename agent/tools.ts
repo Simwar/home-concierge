@@ -67,7 +67,8 @@ export const searchListingsTool = createTool({
 export const getAreaStatsTool = createTool({
   id: 'get_area_stats',
   description:
-    'Market statistics from the (synthetic) DLD-style transactions dataset for one community: sample size, median / p25 / p75 / min / max price, price per sqft, and a simple trend. Pass asking_price_aed to see where a price sits in the distribution. Use this before making ANY claim about typical prices, fairness, or trends.',
+    'Market statistics from the (synthetic) DLD-style transactions dataset for one community: sample size, median / p25 / p75 / min / max price, price per sqft, and a simple trend. Pass asking_price_aed to see where a price sits in the distribution. Use this before making ANY claim about typical prices, fairness, or trends. ' +
+    'RESPONSE RULE — low_sample_warning: when the result contains `"low_sample_warning": true`, you MUST include the following caveat on its own line before quoting any figure from this result: "⚠️ Note: based on a small sample — treat these figures as indicative only." Do not omit, paraphrase, or move this caveat after the statistics. If you quote a median, range, price-per-sqft, or trend from a low-sample result without this caveat, the answer is non-compliant.',
   inputSchema: z.object({
     community: z.string().describe('e.g. "Dubai Marina", "Downtown", "JVC".'),
     purpose: purpose.describe('"sale" for purchase prices, "rent" for annual rents.'),
