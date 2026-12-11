@@ -55,7 +55,7 @@ ingestion:
   sentinel:
     companion: true
     container:
-      image: registry.localhost/simon/sentinel:dev
+      image: registry.localhost/<account>/sentinel:dev  # the sentinel image you built
     inputs:
       - name: LLM_BASE_URL
         datatype: string
