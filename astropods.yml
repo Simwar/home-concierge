@@ -45,3 +45,11 @@ dev:
       adapters: [web]
   command: bun --watch agent/index.ts
   watch: [agent]
+
+ingestion:
+  sentinel:
+    companion: true
+    container:
+      image: registry.localhost/simon/sentinel:dev
+    trigger:
+      type: schedule
