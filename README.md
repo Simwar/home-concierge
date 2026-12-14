@@ -8,16 +8,39 @@ A **lead-to-viewing concierge** for UAE home-seekers, built with **Mastra** on *
 
 ## Contents
 
+**Overview**
+- [What it does](#what-it-does)
+
+**Getting started**
 - [Setup](#setup)
 - [Run locally](#run-locally)
+
+**How it works**
 - [Architecture](#architecture)
 - [Memory](#memory)
 - [Tools and guardrails](#tools-and-guardrails)
 - [Evals](#evals)
+
+**Operate and demo**
 - [Deploy](#deploy)
 - [5-minute demo script](#5-minute-demo-script)
 - [What changes with real Property Finder APIs](#what-changes-with-real-property-finder-apis)
 - [Project layout](#project-layout)
+
+## What it does
+
+The agent takes a home-seeker from their first message to a booked viewing, and brings in a human agent when that is the right next step:
+
+- **Qualifies** on intent, budget, bedrooms, communities, timeline and financing — asking only for what is missing, one or two questions at a time.
+- **Searches listings** across 84 synthetic listings for Dubai, Abu Dhabi and Sharjah.
+- **Answers price questions** from about 2,300 mock DLD-style transactions, citing medians and sample sizes.
+- **Estimates affordability** — monthly payment, down payment, upfront costs and rent vs buy — with labelled assumptions.
+- **Books viewings** in a mock broker calendar.
+- **Remembers** each user's search preferences across conversations, in a Postgres knowledge store.
+- **Hands off** to a human agent with a readiness-scored lead, sharing contact details only after explicit human approval.
+- **Replies in Arabic** when the user writes in Arabic.
+
+See [Tools and guardrails](#tools-and-guardrails) for how each capability maps to a tool and its scope.
 
 ## Setup
 
